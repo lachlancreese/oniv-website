@@ -14,6 +14,7 @@
     fetch("/api/guide", { method: "POST", body: new FormData(form) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.ok) throw new Error(j.error || "send"); return j; }); })
       .then(function (j) {
+        try { if (window.gtag) window.gtag("event", "generate_lead", { lead_type: "gift_guide" }); } catch (e) { /* ignore */ }
         say("Sent to " + email.replace(/[<>&"]/g, "") + ". It's on its way. You can also <a href=\"" + j.download + "\" download>download it now</a>.");
         setTimeout(function () { button.disabled = false; }, 20000);
       })

@@ -1,3 +1,13 @@
+// Google Analytics events (gtag is set up in every page's head; it only reports on the live site).
+function track(name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } }
+// Calls, texts and emails from the site (Google doesn't count these by itself).
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
+  if (!a) return;
+  var kind = a.href.slice(0, 4) === "tel:" ? "call" : a.href.slice(0, 4) === "sms:" ? "text" : "email";
+  track("contact_" + kind, { link_location: a.closest("header, footer, .action-bar") ? "site_bar" : "page" });
+});
+
 (function () {
   // Footer year
   document.querySelectorAll(".year").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
@@ -134,6 +144,7 @@
         });
       })
       .then(function () {
+        track("generate_lead", { lead_type: "enquiry", with_preview: preview ? "yes" : "no" });
         try { sessionStorage.removeItem("onivPreview"); } catch (e) { /* ignore */ }
         form.hidden = true;
         done.hidden = false;

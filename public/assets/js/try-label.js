@@ -475,8 +475,13 @@
     while (g.measureText(text).width + spacing * (text.length - 1) > maxW && size >= min);
   }
 
+  // Google Analytics: one "label_preview" per visit to the page, the first time a label is made.
+  var tracked = false;
+  function track(name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } }
+
   function draw() {
     var c = state.kind === "photo" ? drawPhoto() : drawLogo();
+    if (!tracked) { tracked = true; track("label_preview", { label_kind: state.kind === "photo" ? "photo" : state.site ? "website" : "logo", page_mode: mode }); }
     state.label = c;
     drawBack();
     show("front");
@@ -864,6 +869,7 @@
         });
       });
     }).then(function () {
+      track("generate_lead", { lead_type: "preview_email", label_kind: state.kind === "photo" ? "photo" : "logo" });
       sayEmail("Sent to " + email + ". If it's not in your inbox in a few minutes, check your junk folder.");
       setTimeout(function () { button.disabled = false; }, 20000);
     }).catch(function (err) {

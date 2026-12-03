@@ -25,6 +25,9 @@ PAGES = ROOT / "pages"
 OUT = ROOT / "public"
 SITE = "https://oniv.com.au"
 PHONE = "0475 799 070"
+# Google Analytics 4: the "oniv.com.au" property, web stream "oniv.com.au website". Reports only from GA_HOST.
+GA_ID = "G-M07S6ES4YW"
+GA_HOST = "oniv.com.au"
 PHONE_TEL = "+61475799070"
 EMAIL = "alex@oniv.com.au"
 
@@ -186,6 +189,9 @@ def head(meta, extra_head):
 <link rel="preload" href="/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('/assets/css/site.css')}">{extra_head}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+if(location.hostname==="{GA_HOST}"){{gtag("js",new Date());gtag("config","{GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});
+addEventListener("load",function(){{var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";document.head.appendChild(s);}});}}</script>
 </head>"""
 
 
