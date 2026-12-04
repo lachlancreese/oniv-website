@@ -20,7 +20,7 @@ export async function handlePreview(request, env) {
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (await overLimit("preview-ip", ip, 6, 3600) || await overLimit("preview-to", email.toLowerCase(), 3, 86400)) {
-    return reply(false, 429, `You've sent a few already. Please try again later, or call Alex on 0475 799 070.`);
+    return reply(false, 429, `You've sent a few already. Please try again later, or call us on 0475 799 070.`);
   }
   if (!env.RESEND_API_KEY || !env.TO_EMAIL || !env.FROM_EMAIL) return reply(false, 500, "Email is not configured");
 
@@ -43,7 +43,7 @@ export async function handlePreview(request, env) {
     picture: true,
     button: { text: "Get your free mockup", href: `${SITE}/contact` },
     after: [
-      "This is a quick preview. When you're ready, we'll design your real label for free and send you the mockup within 1–2 business days. Just reply to this email or call me on 0475 799 070.",
+      "This is a quick preview. When you're ready, we'll design your real label for free and send you the mockup within 1–2 business days. Just reply to this email or call us on 0475 799 070.",
     ],
   });
   const sent = await sendEmail(env, {
@@ -64,7 +64,7 @@ export async function handlePreview(request, env) {
   ])).filter(Boolean);
   const team = detailsTable("Label preview emailed", [
     ["Email", email],
-    ["OK to contact", d.consent ? "Yes, ticked the box to hear from Alex" : "No, only asked for the preview"],
+    ["OK to contact", d.consent ? "Yes, ticked the box to hear from us" : "No, only asked for the preview"],
     [d.kind === "photo" ? "Names" : "Business", d.name],
     ["Website", d.site || `Uploaded a ${d.kind}`],
     ["Front words", d.line],

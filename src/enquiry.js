@@ -142,7 +142,7 @@ export function autoReply(env, data, bottle) {
       ...(bottle ? ["Here's the preview you made on our website:"] : []),
     ],
     picture: !!bottle,
-    after: ["If anything changes, just reply to this email or call me on 0475 799 070."],
+    after: ["If anything changes, just reply to this email or call us on 0475 799 070."],
   });
   return {
     ...customerSender(env),

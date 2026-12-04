@@ -33,7 +33,7 @@ export async function handleGuide(request, env) {
     ],
     button: { text: "See your logo on a bottle", href: `${SITE}/corporate#try` },
     after: [
-      "For delivery before Christmas, approve your label by 14 December (3 December for WA and NT). Your free mockup takes 1–2 business days, so just reply to this email or call me on 0475 799 070 when you're ready.",
+      "For delivery before Christmas, approve your label by 14 December (3 December for WA and NT). Your free mockup takes 1–2 business days, so just reply to this email or call us on 0475 799 070 when you're ready.",
     ],
   });
   const sent = await sendEmail(env, {
@@ -49,7 +49,7 @@ export async function handleGuide(request, env) {
   const team = detailsTable("Christmas gift guide requested", [
     ["Email", email],
     ["Business", business],
-    ["OK to contact", consent ? "Yes, ticked the box to hear from Alex" : "No, only asked for the guide"],
+    ["OK to contact", consent ? "Yes, ticked the box to hear from us" : "No, only asked for the guide"],
   ]);
   await sendEmail(env, {
     from: env.FROM_EMAIL,

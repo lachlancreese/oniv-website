@@ -157,7 +157,7 @@ Results are cached for a day; nothing is stored. Some sites block automated visi
 
 The guide is written in `tools/guides/christmas-2026.html` and rendered to
 `public/assets/guides/oniv-christmas-gift-guide.pdf` with `python3 tools/guides/render.py christmas-2026`.
-The page's form posts to `/api/guide` (`src/guide.js`), which emails the PDF from "Alex at ONIV" and tells the team,
+The page's form posts to `/api/guide` (`src/guide.js`), which emails the PDF from "The ONIV team" and tells the team,
 noting whether they ticked the box to be contacted; the page then offers the download straight away.
 Linked from the Christmas and Corporate pages.
 

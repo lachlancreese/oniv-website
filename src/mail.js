@@ -38,10 +38,10 @@ export async function sendEmail(env, payload) {
   return res.ok;
 }
 
-// Customer emails come from "Alex at ONIV" on the website's sending address, and replies go to Alex.
+// Customer emails come from "The ONIV team" on the website's sending address, and replies go to the team inbox.
 export function customerSender(env) {
   const address = (String(env.FROM_EMAIL).match(/<([^>]+)>/) || [null, env.FROM_EMAIL])[1].trim();
-  return { from: `Alex at ONIV <${address}>`, reply_to: alexAddress(env) };
+  return { from: `The ONIV team <${address}>`, reply_to: alexAddress(env) };
 }
 export const alexAddress = (env) => String(env.TO_EMAIL).split(",")[0].trim();
 export const teamAddresses = (env) => String(env.TO_EMAIL).split(",").map((s) => s.trim()).filter(Boolean);
@@ -60,7 +60,7 @@ export async function overLimit(bucket, key, max, seconds) {
 }
 
 // The customer email layout: a short note, an optional picture (attached with content_id "bottle"), an optional
-// button, more text after it, and Alex's sign-off. All text is plain (escaped here).
+// button, more text after it, and the team's sign-off. All text is plain (escaped here).
 export function customerEmail({ heading, paragraphs, picture, button, after = [] }) {
   const p = (t) => `<p style="margin:0 0 16px;font:16px/1.55 Arial,Helvetica,sans-serif;color:#1C1917">${esc(t)}</p>`;
   const html = `<!doctype html><html><body style="margin:0;background:#F4F1EA">
@@ -73,10 +73,10 @@ ${paragraphs.map(p).join("\n")}
 ${picture ? `<img src="cid:bottle" width="536" alt="Your label preview on a bottle, front and back" style="display:block;width:100%;max-width:536px;height:auto;margin:8px 0 20px;border-radius:6px">` : ""}
 ${button ? `<p style="margin:8px 0 24px"><a href="${esc(button.href)}" style="display:inline-block;background:#1C1917;color:#FFFFFF;text-decoration:none;font:600 16px Arial,Helvetica,sans-serif;padding:14px 22px;border-radius:4px">${esc(button.text)}</a></p>` : ""}
 ${after.map(p).join("\n")}
-<p style="margin:24px 0 32px;font:16px/1.5 Arial,Helvetica,sans-serif;color:#1C1917">Alex<br><span style="color:#4A4542;font-size:14px">ONIV's founder · <a href="tel:+61475799070" style="color:#4A4542">${PHONE}</a> · <a href="${SITE}" style="color:#4A4542">oniv.com.au</a></span></p>
+<p style="margin:24px 0 32px;font:16px/1.5 Arial,Helvetica,sans-serif;color:#1C1917">The ONIV team<br><span style="color:#4A4542;font-size:14px"><a href="tel:+61475799070" style="color:#4A4542">${PHONE}</a> · <a href="${SITE}" style="color:#4A4542">oniv.com.au</a></span></p>
 </td></tr></table>
 </td></tr></table></body></html>`;
-  const text = [heading, "", ...paragraphs, ...(button ? ["", `${button.text}: ${button.href}`] : []), ...(after.length ? ["", ...after] : []), "", "Alex", `ONIV's founder · ${PHONE} · oniv.com.au`].join("\n");
+  const text = [heading, "", ...paragraphs, ...(button ? ["", `${button.text}: ${button.href}`] : []), ...(after.length ? ["", ...after] : []), "", "The ONIV team", `${PHONE} · oniv.com.au`].join("\n");
   return { html, text };
 }
 
