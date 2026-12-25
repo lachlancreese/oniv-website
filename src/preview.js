@@ -28,7 +28,6 @@ export async function handlePreview(request, env) {
     site: field("site"), kind: field("kind", 10) === "photo" ? "photo" : "logo", sub: field("sub", 60),
     name: field("name", 60), line: field("line", 60), message: field("message", 300),
     wine: field("wine", 40), style: field("style", 20), cases: field("cases", 6), date: field("date", 20),
-    consent: field("consent", 5) === "yes",
   };
   const cases = Math.max(1, parseInt(d.cases, 10) || 0);
   const choice = [d.wine, d.style && d.style[0].toUpperCase() + d.style.slice(1) + " label",
@@ -64,7 +63,6 @@ export async function handlePreview(request, env) {
   ])).filter(Boolean);
   const team = detailsTable("Label preview emailed", [
     ["Email", email],
-    ["OK to contact", d.consent ? "Yes, ticked the box to hear from us" : "No, only asked for the preview"],
     [d.kind === "photo" ? "Names" : "Business", d.name],
     ["Website", d.site || `Uploaded a ${d.kind}`],
     ["Front words", d.line],
@@ -79,7 +77,7 @@ export async function handlePreview(request, env) {
     from: env.FROM_EMAIL,
     to: teamAddresses(env),
     reply_to: email,
-    subject: `Preview emailed to ${email}${d.name ? " (" + d.name + ")" : ""}${d.consent ? ", OK to contact" : ""}`,
+    subject: `Preview emailed to ${email}${d.name ? " (" + d.name + ")" : ""}`,
     html: team.html,
     text: team.text,
     attachments: [{ ...bottle, content_id: undefined, filename: "bottle-preview.jpg" }, ...extra],

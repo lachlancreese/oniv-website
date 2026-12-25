@@ -692,7 +692,7 @@
     var col = state.colors;
     var c = document.createElement("canvas"); c.width = W; c.height = H;
     var g = c.getContext("2d");
-    var PANEL = 168;                                      // height of the compliance panel at the bottom
+    var PANEL = 250;                                      // height of the compliance panel at the bottom (official label layout, Dec 2026)
     g.fillStyle = hex(col.bg); g.fillRect(0, 0, W, H);
     if (state.style !== "minimal") { g.strokeStyle = hex(col.accent); g.lineWidth = 2.5; g.strokeRect(34, 34, W - 68, H - 68 - PANEL); }
     g.textAlign = "center"; g.textBaseline = "alphabetic";
@@ -857,7 +857,6 @@
       var d = details();
       Object.keys(d).forEach(function (k) { body.append(k, d[k]); });
       body.append("email", email);
-      body.append("consent", root.querySelector("#try-consent").checked ? "yes" : "no");
       body.append("website", root.querySelector("#try-website").value);
       body.append("bottle", toBlob(r[0]), "bottle.jpg");
       body.append("front", toBlob(state.label.toDataURL("image/jpeg", 0.88)), "front.jpg");

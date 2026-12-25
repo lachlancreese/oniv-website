@@ -59,7 +59,7 @@ To swap a photo, replace both sizes of the file with the same names, in portrait
 | Pricing and delivery | `pages/pricing.html` | `/pricing` |
 | FAQ | `pages/faq.html` | `/faq` |
 | Enquiry form | `pages/contact.html` | `/contact` |
-| Christmas wine gifts (seasonal; update dates each year) | `pages/christmas-wine-gifts.html` | `/christmas-wine-gifts` |
+| Christmas wine gifts (seasonal; Christmas order dates removed Dec 2026, add the next year's from November) | `pages/christmas-wine-gifts.html` | `/christmas-wine-gifts` |
 | Settlement gifts (agents, builders) | `pages/settlement-gifts.html` | `/settlement-gifts` |
 | Wedding wine and bomboniere | `pages/wedding-wine.html` | `/wedding-wine` |
 | 21st and milestone birthdays | `pages/21st-birthday-wine.html` | `/21st-birthday-wine` |
@@ -77,7 +77,8 @@ To swap a photo, replace both sizes of the file with the same names, in portrait
 
 To add a page, copy one in `pages/`, change the settings block at the top (title, description, address), and add it to `NAV` in `build.py` if it belongs in the menu.
 
-Prices, delivery terms and dates appear on several pages. Search `pages/` and `build.py` for `$24`, `$288`, `$35` and `14 December` and change every match.
+Prices, delivery terms and dates appear on several pages. Search `pages/` and `build.py` for `$24`, `$288` and `$35` and change every match. Seasonal order dates (and the site-wide
+announcement bar in `build.py`) were removed after Christmas 2026.
 
 To preview locally: `npx wrangler dev`, then open http://localhost:8787.
 
@@ -172,3 +173,15 @@ climate, what each region is known for, and a short description) and `tools/wine
 3. Run `python3 build.py` in the site folder, then commit and push.
 
 The map's behaviour (zooming to a state, the style filter, choosing a region) is in `public/assets/js/winemap.js`.
+
+## Back-label compliance panel
+
+Every back label ONIV makes for the site (`tools/labels/*-back.html`, rendered with `tools/labels/render.py`) shares the
+compliance panel in `tools/labels/base.css`, laid out to match ONIV's official label (ONIV_Label_official, Dec 2026):
+QR code (to https://www.oniv.com.au/) with "scan or search", product of Australia, standard drinks, alc/vol and sulphites,
+the DrinkWise logo, the recycling symbol and 750mL on the left; the pregnancy warning and "supplied by" with the logo on
+the right. Artwork and the Roboto font are in `tools/labels/compliance/` (DrinkWise logo and pregnancy warning taken
+from the official label). Each label sets its own standard drinks and alc/vol. The home page bottle's back
+(`oniv-shiraz-back.html`) is the original artwork (`oniv-shiraz-back-v1.webp`) with the new panel underneath. The label
+preview copies the bottom 250px (of 1138) of its placeholder back label as the panel (`PANEL` in `try-label.js`).
+Client labels supplied as finished artwork (SEIVA, TeeGeorge, Chocolate Blonde) are shown as supplied.

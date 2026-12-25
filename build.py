@@ -204,13 +204,6 @@ def header(active, path):
     return f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce on-dark">
-  <div class="wrap">
-    <span>Christmas orders: approve your label by 14 December for delivery before Christmas (WA and NT by 3 December).</span>
-    <a href="/christmas-wine-gifts">Christmas wine gifts</a>
-  </div>
-</div>
-
 <header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="ONIV home"><img src="/assets/img/oniv-logo-dark.svg" alt="ONIV" width="83" height="34"></a>

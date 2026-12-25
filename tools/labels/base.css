@@ -6,10 +6,23 @@ body { width: 1063px; height: 1181px; overflow: hidden; }
 .label { width: 1063px; height: 1181px; position: relative; overflow: hidden; font-family: "DM Sans", sans-serif; }
 .serif { font-family: "DM Serif Display", serif; font-weight: 400; }
 .caps { text-transform: uppercase; letter-spacing: 0.32em; font-weight: 600; }
-/* Back-label compliance panel, shared by every example label */
-.panel { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; padding: 0 22px 30px; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 22px; }
-.panel .vol { font-family: "DM Sans"; font-size: 74px; line-height: 0.9; letter-spacing: -0.02em; }
-.panel .vol small { display: block; margin-top: 10px; }
-.panel .vol img { height: 30px; display: block; margin-top: 10px; }
-.panel .info { font-size: 21px; line-height: 1.32; text-align: justify; }
-.panel .warn { width: 376px; display: block; }
+/* Back-label compliance panel, shared by every example label. Laid out to match ONIV's official label
+   (ONIV_Label_official, Dec 2026): QR and "scan or search", product facts, DrinkWise, recycling and volume on the
+   left; the pregnancy warning and "supplied by" with the logo on the right. Positions are from that artwork. */
+@font-face { font-family: "Roboto"; src: url("compliance/roboto-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Roboto"; src: url("compliance/roboto-latin-500-normal.woff2"); font-weight: 500; }
+@font-face { font-family: "Roboto"; src: url("compliance/roboto-latin-700-normal.woff2"); font-weight: 700; }
+.panel { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; font-family: "Roboto", Arial, sans-serif; color: #1C1917; }
+.panel .qr { position: absolute; left: 36px; top: 46px; width: 128px; text-align: center; font-size: 15px; line-height: 22px; }
+.panel .qr img { width: 128px; height: 128px; display: block; background: #fff; margin-bottom: 8px; }
+.panel .qr b { font-weight: 700; display: block; }
+.panel .facts { position: absolute; left: 192px; top: 51px; font-size: 18.5px; line-height: 22px; }
+.panel .facts .big { font-size: 22px; line-height: 30px; }
+.panel .row { position: absolute; left: 192px; top: 150px; height: 70px; display: flex; align-items: center; }
+.panel .row .dw { height: 63px; margin-right: 23px; }
+.panel .row .rec { height: 64px; margin-right: 22px; }
+.panel .row .vol { font-size: 61px; line-height: 1; letter-spacing: -0.005em; }
+.panel .warn { position: absolute; right: 38px; top: 42px; width: 408px; display: block; }
+.panel .sup { position: absolute; right: 38px; top: 183px; display: flex; align-items: flex-end; gap: 16px; }
+.panel .sup span { text-align: right; font-size: 15px; line-height: 22px; }
+.panel .sup img { height: 30px; display: block; margin-bottom: 3px; }
